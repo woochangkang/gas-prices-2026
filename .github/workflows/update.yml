@@ -1,7 +1,9 @@
 name: update-and-publish
 on:
   schedule:
-    - cron: "0 14 * * *"   # 매일 14:00 UTC = 23:00 KST = 10:00 ET (AAA 당일 값 반영 후)
+    # 2026-11 실측: 예약 실행이 정해진 시각보다 3~9시간 늦게 돌았다(정각은 GitHub 혼잡 시간대).
+    # 정각을 피하고 하루 두 번 돈다. 수집은 AAA 페이지의 기준일로 upsert하므로 두 번 받아도 중복되지 않는다.
+    - cron: "17 11,17 * * *"   # 11:17 / 17:17 UTC = 20:17 / 02:17 KST = 06:17 / 12:17 ET(EST)
   workflow_dispatch:
   push:
     branches: [main]
