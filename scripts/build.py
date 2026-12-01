@@ -97,6 +97,10 @@ def main() -> int:
             "eia_latest": eia_latest, "eia_fetched_at": eia["fetched_at"]}
     with open(D("site.json"), "w", encoding="utf-8") as f:
         json.dump(site, f, ensure_ascii=False, separators=(",", ":"))
+    # 허브(us-elections-2026.github.io/hub.html)가 읽는 자료 기준일. 미국 날짜라 한국보다 하루 늦을 수 있어 3일 기준.
+    with open(os.path.join(ROOT, "status.json"), "w", encoding="utf-8") as f:
+        json.dump({"data_as_of": latest, "basis": "AAA 가격 기준일", "late_after_days": 3,
+                   "generated_at": site["built_at"]}, f, ensure_ascii=False, indent=1)
     n_ref = sum(1 for s in states if s["refs"])
     print(f"site.json: AAA {latest} {len(states)}곳(비교값 {n_ref}곳), 경합 {sum(s['competitive'] for s in states)}곳, "
           f"등급 {list(rt)}")
