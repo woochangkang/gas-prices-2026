@@ -34,9 +34,12 @@
   // 머리띠·KPI
   const nus = site.regions.find((r) => r.code === "NUS").price;
   const own = S.filter((s) => P(s, "regular") && !isImp(s, "regular")).sort((a, b) => val(b, "regular") - val(a, "regular"));
+  // 선거 전에는 남은 날, 당일은 「당일」, 지난 뒤에는 「선거 후 N일」
+  const electionText = (d) => (d > 0 ? `2026년 중간선거(11월 3일)까지 <b>${d}일</b>`
+    : d === 0 ? "2026년 중간선거(11월 3일) <b>당일</b>" : `2026년 중간선거(11월 3일) 후 <b>${-d}일</b>`);
   document.getElementById("dateline").innerHTML =
     `EIA 주간 소매가 <b>${kdate(site.eia_week)}</b>(월) 조사 · ` +
-    `2026년 중간선거(11월 3일)까지 <b>${daysTo(ELECTION)}일</b><br>` +
+    `${electionText(daysTo(ELECTION))}<br>` +
     `경합 표시 기준: Cook Political Report ${ratingDates()}`;
   const kpi = (lab, val, sub) => `<div class="kpi"><div class="lab">${lab}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
   const kpiUS = (f) => kpi(`전국 ${FUEL_LABEL[f]} (EIA)`, usd(nus[f].v, 3), `전주 대비 ${delta(nus[f].w)} · 1년 전 대비 ${delta(nus[f].y)}`);
