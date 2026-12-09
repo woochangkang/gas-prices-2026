@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """EIA 주간 소매 휘발유·디젤 가격 전체 시계열을 받아 data/eia_weekly.json 으로 저장.
 
-원자료(키 불필요, 매주 월요일 가격, 보통 월요일 오후~화요일 발표):
- - 휘발유 https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls  'Data 3' = Regular · All Formulations (1990-08-20~)
+원자료(키 불필요, 매주 월요일 가격, 보통 월요일 오후 미 동부 발표):
+ - 휘발유 https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls
+     'Data 3' Regular / 'Data 6' Midgrade / 'Data 9' Premium, 모두 All Formulations (보통 1990-08-20~, 중급·고급 1994-11-28~)
  - 디젤   https://www.eia.gov/petroleum/gasdiesel/xls/psw18vwall.xls   'Data 1' = No 2 Diesel (1994-03-21~)
-지역: 휘발유는 전국·PADD·주 9곳(CA CO FL MA MN NY OH TX WA)·도시 10곳, 디젤은 전국·PADD·CA뿐.
+ - 휘발유 3등급의 「서부 해안(캘리포니아 제외)」(R5XCA)은 위 파일에 없어 dnav 시계열 xls에서 따로 받는다(1998-05-18~).
+지역: 휘발유는 전국·PADD 9곳·주 9곳(CA CO FL MA MN NY OH TX WA)·도시 10곳, 디젤은 전국·PADD 9곳·CA뿐
+(EIA는 주·도시 단위 디젤 주간값을 내지 않는다. dnav 시계열을 찾아보면 404, 2026-12-09 확인).
 """
 from __future__ import annotations
 
@@ -19,9 +22,15 @@ import pandas as pd
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 OUT = os.path.join(ROOT, "data", "eia_weekly.json")
+GAS = "https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls"
+DSL = "https://www.eia.gov/petroleum/gasdiesel/xls/psw18vwall.xls"
+DNAV = "https://www.eia.gov/dnav/pet/hist_xls/EMM_{}_PTE_R5XCA_DPGw.xls"
+# 제품 키 = 사이트 연료 키. (파일, 시트, 이름, R5XCA dnav 코드)
 SOURCES = {
-    "gasoline": ("https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls", "Data 3", "Regular Gasoline, All Formulations"),
-    "diesel": ("https://www.eia.gov/petroleum/gasdiesel/xls/psw18vwall.xls", "Data 1", "No 2 Diesel"),
+    "regular": (GAS, "Data 3", "Regular Gasoline, All Formulations", "EPMR"),
+    "mid_grade": (GAS, "Data 6", "Midgrade Gasoline, All Formulations", "EPMM"),
+    "premium": (GAS, "Data 9", "Premium Gasoline, All Formulations", "EPMP"),
+    "diesel": (DSL, "Data 1", "No 2 Diesel", None),
 }
 AREAS = {
     "NUS": "미국 전체", "R10": "동부 해안(PADD 1)", "R1X": "뉴잉글랜드(PADD 1A)", "R1Y": "중부 대서양(PADD 1B)",
@@ -56,12 +65,21 @@ def parse(raw: bytes, sheet: str) -> dict:
 def main() -> int:
     out = {"fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "unit": "USD/gallon",
            "areas": AREAS, "products": {}}
-    for prod, (url, sheet, label) in SOURCES.items():
-        d = parse(fetch(url), sheet)
+    raw = {}
+    for prod, (url, sheet, label, r5) in SOURCES.items():
+        if url not in raw:
+            raw[url] = fetch(url)
+        d = parse(raw[url], sheet)
+        if r5:  # 서부 해안(캘리포니아 제외)를 같은 주 날짜에 맞춰 붙인다
+            x = parse(fetch(DNAV.format(r5)), "Data 1")
+            by_week = dict(zip(x["weeks"], x["series"]["R5XCA"]))
+            d["series"]["R5XCA"] = [by_week.get(w) for w in d["weeks"]]
+            if d["series"]["R5XCA"][-1] is None:
+                print(f"[warn] {prod}: R5XCA 최신 주 값 없음", file=sys.stderr)
         unknown = sorted(set(d["series"]) - set(AREAS))
         if unknown:
             print(f"[warn] {prod}: 이름 없는 지역 코드 {unknown}", file=sys.stderr)
-        d.update({"label": label, "source_url": url})
+        d.update({"label": label, "source_url": url, "sheet": sheet})
         out["products"][prod] = d
         print(f"{prod}: {len(d['weeks'])}주 {d['weeks'][0]}~{d['weeks'][-1]}, 지역 {len(d['series'])}, "
               f"전국 최신 {d['series']['NUS'][-1]}")

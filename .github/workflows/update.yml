@@ -1,9 +1,10 @@
 name: update-and-publish
 on:
   schedule:
-    # 2026-11 실측: 예약 실행이 정해진 시각보다 3~9시간 늦게 돌았다(정각은 GitHub 혼잡 시간대).
-    # 정각을 피하고 하루 두 번 돈다. 수집은 AAA 페이지의 기준일로 upsert하므로 두 번 받아도 중복되지 않는다.
-    - cron: "17 11,17 * * *"   # 11:17 / 17:17 UTC = 20:17 / 02:17 KST = 06:17 / 12:17 ET(EST)
+    # 2026-12-09 EIA 주간 중심으로 전환(AAA는 자동 접속 차단으로 중단). EIA는 월요일 조사값을 보통 월요일 오후(미 동부) 발표.
+    # 월 23:17 UTC = 화 08:17 KST = 월 18:17 EST. 연휴 주에는 발표가 화요일로 밀리므로 하루 뒤 같은 시각에 한 번 더(예비).
+    # 정각은 GitHub 혼잡 시간대라 피한다(2026-11 실측: 예약 실행이 3~9시간 늦음). EIA 파일은 통째로 다시 받으므로 두 번 돌아도 중복 없음.
+    - cron: "17 23 * * 1,2"
   workflow_dispatch:
   push:
     branches: [main]
@@ -23,9 +24,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pandas xlrd
-      - name: AAA 일일 + 비교값
-        if: github.event_name != 'push'
-        run: python scripts/fetch_aaa.py --refs
       - name: Cook 등급 (270toWin)
         if: github.event_name != 'push'
         run: python scripts/fetch_ratings.py

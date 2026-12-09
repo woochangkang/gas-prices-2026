@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유가 추세</title>
-<meta name="description" content="EIA 주간 휘발유·디젤 장기 추세(1990~), 지역 비교, AAA 주별 일일 추이">
+<meta name="description" content="EIA 주간 휘발유·디젤 장기 추세(1990~), 권역·주·도시 비교, AAA 주별 일일 과거 자료">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
@@ -35,8 +35,10 @@
   <h2>지역 비교 (EIA 주간)</h2>
   <div class="controls">
     <div class="seg" id="prod2" role="group" aria-label="연료">
-      <button data-p="gasoline" aria-pressed="true">일반 휘발유</button>
+      <button data-p="regular" aria-pressed="true">일반 휘발유</button>
       <button data-p="diesel" aria-pressed="false">디젤</button>
+      <button data-p="mid_grade" aria-pressed="false">중급</button>
+      <button data-p="premium" aria-pressed="false">고급</button>
     </div>
     <div class="seg" id="range2" role="group" aria-label="기간">
       <button data-y="1" aria-pressed="false">1년</button>
@@ -48,16 +50,17 @@
   <div class="chartbox"><div class="cv"><canvas id="c2" aria-label="지역별 주간 가격 비교"></canvas></div></div>
   <p class="note" id="note2"></p>
 
-  <h2>주별 일일 추이 (AAA)</h2>
+  <h2 id="aaa">주별 일일 추이 (AAA, 과거 자료)</h2>
+  <p class="callout">AAA 일일 자료는 2026-12-04에서 중단했습니다(출처가 자동 수집을 차단). 아래는 2026-10-12부터 그날까지 이 사이트가 기록한 값으로, 더 이어지지 않습니다.</p>
   <div class="controls">
     <select id="st3" aria-label="주 선택"></select>
-    <span class="small muted">점 = AAA 주별 페이지가 알려 준 1년·1달·1주 전 평균</span>
+    <span class="small muted">점 = 마지막 수집일(2026-12-04)에 AAA 주별 페이지가 알려 준 1년·1달·1주 전 평균</span>
   </div>
   <div class="chartbox"><div class="cv"><canvas id="c3" aria-label="선택한 주의 일일 가격"></canvas></div></div>
   <p class="note" id="note3"></p>
 </main>
 
-<footer><div class="wrap">자료: <a href="https://www.eia.gov/petroleum/gasdiesel/">EIA Gasoline and Diesel Fuel Update</a> · <a href="https://gasprices.aaa.com/state-gas-price-averages/">AAA Gas Prices</a>. 자세한 정의는 <a href="about.html">출처·방법</a>.</div></footer>
+<footer><div class="wrap">자료: <a href="https://www.eia.gov/petroleum/gasdiesel/">EIA Gasoline and Diesel Fuel Update</a> · <a href="https://gasprices.aaa.com/state-gas-price-averages/">AAA Gas Prices</a>(2026-12-04까지). 자세한 정의는 <a href="about.html">출처·방법</a>.</div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="assets/common.js"></script>
 <script src="assets/trends.js"></script>

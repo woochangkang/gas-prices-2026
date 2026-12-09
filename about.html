@@ -18,36 +18,54 @@
 <main class="wrap" style="max-width:780px">
   <h1>출처와 방법</h1>
 
-  <h2>두 가지 자료</h2>
+  <p class="callout">AAA 일일 자료는 2026-12-04에서 중단했습니다(출처가 자동 수집을 차단). 2026-12-09부터 주 자료는 EIA 주간 소매가입니다. AAA 기록(2026-10-12~12-04)은 과거 자료로 보존합니다.</p>
+
+  <h2>자료</h2>
   <div class="tablewrap"><table class="data">
-    <thead><tr><th>구분</th><th>AAA 주별 평균</th><th>EIA 주간 소매가</th></tr></thead>
+    <thead><tr><th>구분</th><th>EIA 주간 소매가 (현재 주 자료)</th><th>AAA 주별 평균 (과거 자료)</th></tr></thead>
     <tbody>
-      <tr><td>범위</td><td>50개 주 + 워싱턴 D.C.</td><td>전국·PADD 권역·일부 주·도시</td></tr>
-      <tr><td>연료</td><td>일반·중급·고급 휘발유, 디젤</td><td>휘발유(등급별), 디젤</td></tr>
-      <tr><td>주기</td><td>매일(이 사이트가 하루 한 번 기록)</td><td>매주(월요일 조사, 보통 월~화 발표)</td></tr>
-      <tr><td>과거</td><td>이 사이트의 기록 시작일(2026-10-12)부터 + 「어제·1주·1달·1년 전」 비교값</td><td>휘발유 1990-08-20~, 디젤 1994-03-21~</td></tr>
-      <tr><td>주 단위</td><td>모든 주</td><td>휘발유: CA·CO·FL·MA·MN·NY·OH·TX·WA 9곳 / 디젤: CA뿐</td></tr>
-      <tr><td>원본</td><td style="white-space:normal"><a href="https://gasprices.aaa.com/state-gas-price-averages/">State Gas Price Averages</a>, 주별 페이지 <span class="mono">?state=XX</span></td>
-        <td style="white-space:normal"><a href="https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls">pswrgvwall.xls</a>(휘발유, Data 3), <a href="https://www.eia.gov/petroleum/gasdiesel/xls/psw18vwall.xls">psw18vwall.xls</a>(디젤, Data 1)</td></tr>
+      <tr><td>범위</td><td style="white-space:normal">전국, PADD 권역 9곳(1, 1A, 1B, 1C, 2, 3, 4, 5, 5 캘리포니아 제외), 주 9곳, 도시 10곳</td><td>50개 주 + 워싱턴 D.C.</td></tr>
+      <tr><td>연료</td><td>일반·중급·고급 휘발유(All Formulations), 디젤(No 2)</td><td>일반·중급·고급 휘발유, 디젤</td></tr>
+      <tr><td>주기</td><td>매주(월요일 조사, 보통 월요일 오후 미 동부 발표)</td><td>매일, 2026-12-04에서 중단</td></tr>
+      <tr><td>과거</td><td style="white-space:normal">일반 휘발유 1990-08-20~, 중급·고급 1994-11-28~, 디젤 1994-03-21~ (서부 해안(캘리포니아 제외) 휘발유는 1998-05-18~)</td><td style="white-space:normal">2026-10-12~12-04 + 마지막 날 「어제·1주·1달·1년 전」 비교값</td></tr>
+      <tr><td>주 단위</td><td style="white-space:normal">휘발유: CA·CO·FL·MA·MN·NY·OH·TX·WA 9곳 / 디젤: CA뿐 / 도시: 보스턴·시카고·클리블랜드·덴버·휴스턴·로스앤젤레스·마이애미·뉴욕시·샌프란시스코·시애틀(휘발유만)</td><td>모든 주</td></tr>
+      <tr><td>원본</td><td style="white-space:normal"><a href="https://www.eia.gov/petroleum/gasdiesel/xls/pswrgvwall.xls">pswrgvwall.xls</a>(휘발유, Data 3·6·9), <a href="https://www.eia.gov/petroleum/gasdiesel/xls/psw18vwall.xls">psw18vwall.xls</a>(디젤, Data 1), 서부 해안(캘리포니아 제외) 휘발유는 <a href="https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm">EIA 주간 소매가 표</a>의 개별 시계열(<span class="mono">EMM_EPMR/EPMM/EPMP_PTE_R5XCA_DPG</span>)</td>
+        <td style="white-space:normal"><a href="https://gasprices.aaa.com/state-gas-price-averages/">State Gas Price Averages</a>, 주별 페이지 <span class="mono">?state=XX</span></td></tr>
     </tbody>
   </table></div>
-  <p>장기 추세와 전국 비교는 공식 통계인 EIA로, 모든 주의 최신 수준은 AAA로 봅니다. 같은 날이라도 조사 방식이 달라 두 출처의 값은 몇 센트씩 다를 수 있습니다. 두 값을 섞어 하나의 시계열로 잇지 않습니다.</p>
+  <p>EIA는 API 키 없이 받는 공개 엑셀 파일을 매주 통째로 다시 받습니다(과거 값 수정도 반영). 두 출처는 조사 방식이 달라 같은 날이라도 몇 센트씩 다를 수 있어, AAA 기록과 EIA 값을 하나의 시계열로 잇지 않습니다.</p>
+
+  <h2>주 지도의 권역 값 대입</h2>
+  <p>EIA는 주 단위 휘발유 값을 9개 주에만, 디젤은 캘리포니아에만 냅니다. 50개 주 지도와 주별 표를 채우려고, 주 자체 값이 없는 주에는 <b>그 주가 속한 PADD 권역의 값</b>을 넣고 지도에서는 빗금, 표에서는 기울임 글씨로 구분합니다. 자료 파일(<span class="mono">data/site.json</span>)에도 연료마다 <span class="mono">src</span>("state" 또는 "padd")와 대입한 지역 코드(<span class="mono">area</span>)를 적어 둡니다. 대입 값은 그 주의 가격이 아니라 권역 평균이므로, 같은 권역의 주끼리 값이 같고 주 사이 차이는 보이지 않습니다.</p>
+  <div class="tablewrap"><table class="data">
+    <thead><tr><th>대입 권역</th><th>주</th></tr></thead>
+    <tbody>
+      <tr><td>PADD 1A 뉴잉글랜드</td><td style="white-space:normal">CT, ME, MA, NH, RI, VT</td></tr>
+      <tr><td>PADD 1B 중부 대서양</td><td style="white-space:normal">DE, DC, MD, NJ, NY, PA</td></tr>
+      <tr><td>PADD 1C 남부 대서양</td><td style="white-space:normal">FL, GA, NC, SC, VA, WV</td></tr>
+      <tr><td>PADD 2 중서부</td><td style="white-space:normal">IL, IN, IA, KS, KY, MI, MN, MO, NE, ND, SD, OH, OK, TN, WI</td></tr>
+      <tr><td>PADD 3 멕시코만 연안</td><td style="white-space:normal">AL, AR, LA, MS, NM, TX</td></tr>
+      <tr><td>PADD 4 로키산맥</td><td style="white-space:normal">CO, ID, MT, UT, WY</td></tr>
+      <tr><td>PADD 5 서부 해안(캘리포니아 제외)</td><td style="white-space:normal">AK, AZ, HI, NV, OR, WA</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">PADD 1은 더 좁은 하위 권역(1A·1B·1C) 값을, PADD 5의 캘리포니아 외 주는 캘리포니아가 큰 비중을 차지하는 PADD 5 전체 대신 「서부 해안(캘리포니아 제외)」 값을 씁니다. 주 자체 값이 있는 연료는 그 값을 씁니다(예: 뉴욕주 휘발유는 주 값, 디젤은 1B 대입).</p>
 
   <h2>경합주 표시</h2>
   <p>Cook Political Report의 2026년 상원·주지사 선거 등급이 <b>Toss-up, Lean D, Lean R</b> 가운데 하나인 주를 경합으로 표시합니다. 등급은 270toWin에 게재된 Cook 지도(<a href="https://www.270towin.com/2026-senate-election/cook-political-report-2026-senate">상원</a>·<a href="https://www.270towin.com/2026-governor-election/cook-political-report-2026-governor">주지사</a>)를 매일 직접 받아 씁니다. 화면에는 날짜 세 가지를 구분해 적습니다. <b>기준일</b>은 지도 설명의 「As of …」, 곧 Cook 등급 자체의 날짜입니다. <b>270toWin 게시</b>는 270toWin이 그 지도를 올린 날이고, <b>수집</b>은 이 사이트가 받아 온 날입니다. 하원 선거구는 주 단위 유가와 맞지 않아 표시하지 않습니다.</p>
 
   <h2>갱신</h2>
   <ul>
-    <li>매일: AAA 51곳(전체 표 한 페이지 + 주별 페이지 51곳의 비교값). AAA robots.txt의 요청 간격 10초를 지킵니다.</li>
-    <li>매주: EIA 엑셀 두 파일 전체를 다시 받습니다(과거 값 수정도 반영).</li>
+    <li>매주: EIA 발표(보통 월요일 오후 미 동부) 뒤 화요일 아침(한국 시각)에 받고, 연휴로 발표가 하루 늦는 주를 위해 하루 뒤 한 번 더 받습니다. Cook 등급도 이때 함께 받습니다.</li>
+    <li>AAA: 2026-12-05부터 AAA 사이트가 자동 접속을 모두 막아(봇 확인 화면, robots.txt까지 403) 수집을 멈췄습니다. 우회 수집은 하지 않습니다.</li>
     <li>자동 수집은 GitHub Actions가 돌리며, 수집 결과 파일(<span class="mono">data/</span>)도 저장소에 함께 공개됩니다.</li>
   </ul>
 
   <h2>한계</h2>
   <ul>
-    <li>AAA는 과거 일별 주 평균을 공개 아카이브로 제공하지 않습니다. 그래서 주별 일일 추이는 기록 시작일부터만 있고, 그 이전은 AAA 페이지가 그날 알려 준 비교값(어제·1주·1달·1년 전) 점으로만 보여 줍니다. 「1달 전」의 정확한 날짜는 AAA가 밝히지 않습니다.</li>
-    <li>AAA 페이지 구조가 바뀌면 수집이 멈출 수 있습니다. 이때는 저장하지 않고 실패로 기록합니다(51곳이 다 안 잡히면 저장 안 함).</li>
-    <li>지도 색은 그날 51곳 값을 같은 수로 7단계로 나눈 것이라, 날짜·연료가 바뀌면 단계 경계도 바뀝니다. 정확한 값은 타일 숫자와 표를 보세요.</li>
+    <li>EIA 주 자체 값이 없는 주(휘발유 42곳, 디젤 50곳)는 권역 평균을 대입한 것이라 그 주의 실제 가격과 다를 수 있습니다.</li>
+    <li>AAA 일일 기록은 2026-10-12~12-04뿐입니다. AAA는 과거 일별 주 평균을 공개 아카이브로 제공하지 않아, 그 이전은 마지막 수집일에 AAA 페이지가 알려 준 비교값(어제·1주·1달·1년 전) 점으로만 보여 줍니다. 「1달 전」의 정확한 날짜는 AAA가 밝히지 않습니다.</li>
+    <li>지도 색은 51곳 값을 같은 수로 7단계로 나눈 것이라 연료가 바뀌면 단계 경계도 바뀝니다. 대입한 주가 많아 같은 값이 여럿이므로 단계별 개수는 고르지 않을 수 있습니다. 정확한 값은 타일 숫자와 표를 보세요.</li>
     <li>가격은 명목 달러이며 물가 보정을 하지 않았습니다.</li>
   </ul>
 </main>

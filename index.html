@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미국 유가 트래커</title>
-<meta name="description" content="미국 50개 주와 워싱턴 D.C.의 휘발유·디젤 평균 가격 — AAA 일일·EIA 주간, 2026 중간선거 경합주 표시">
+<meta name="description" content="미국 휘발유·디젤 소매가 — EIA 주간 조사(전국·권역·주·도시), 2026 중간선거 경합주 표시">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
@@ -18,11 +18,12 @@
 <main class="wrap">
   <h1>미국 휘발유·디젤 가격, 주별로 보기</h1>
   <p class="dateline" id="dateline">불러오는 중…</p>
+  <p class="callout" id="aaa-stop">AAA 일일 자료는 2026-12-04에서 중단했습니다(출처가 자동 수집을 차단). 지금 화면은 EIA 주간 조사(매주 월요일 가격)입니다. 그때까지 쌓인 AAA 일일 기록은 <a href="trends.html#aaa">추세 페이지</a>에 과거 자료로 남겨 두었습니다.</p>
 
   <div class="kpis" id="kpis"></div>
   <p class="note" id="kpi-note"></p>
 
-  <h2>주별 평균 가격 지도</h2>
+  <h2>주별 가격 지도 (EIA 주간)</h2>
   <div class="controls">
     <div class="seg" id="fuel-seg" role="group" aria-label="연료">
       <button data-f="regular" aria-pressed="true">일반 휘발유</button>
@@ -31,20 +32,24 @@
       <button data-f="premium" aria-pressed="false">고급</button>
     </div>
     <div class="seg" id="metric-seg" role="group" aria-label="지도 값">
-      <button data-m="price" aria-pressed="true">현재가</button>
+      <button data-m="price" aria-pressed="true">최신 주</button>
       <button data-m="change" aria-pressed="false">1년 변화</button>
     </div>
     <label class="chk"><input type="checkbox" id="comp-only"> 경합주만 보기</label>
   </div>
   <div class="tilemap" id="tilemap" aria-label="주별 가격 타일 지도"></div>
   <div class="legend" id="legend"></div>
-  <p class="note">타일 하나가 주 하나입니다(실제 면적과 무관). 테두리 친 주는 Cook Political Report가 2026년 상원 또는 주지사 선거를 Toss-up·Lean으로 평가한 곳입니다(<span id="map-rdate"></span>). 「1년 변화」는 현재가에서 AAA 주별 페이지의 「1년 전」 평균을 뺀 값입니다. 타일에 마우스를 올리면 연료 4종과 1주·1년 변화가 나옵니다.</p>
+  <p class="note">타일 하나가 주 하나입니다(실제 면적과 무관). <b>빗금 친 타일은 주 자체 값이 아니라 소속 PADD 권역 값을 대입한 것</b>입니다. EIA가 주 단위 휘발유 값을 내는 곳은 9개 주(CA·CO·FL·MA·MN·NY·OH·TX·WA), 디젤은 캘리포니아뿐이라 나머지는 같은 권역의 주들이 같은 값을 갖습니다. PADD 1은 하위 권역(1A 뉴잉글랜드, 1B 중부 대서양, 1C 남부 대서양), 서부(PADD 5)의 캘리포니아 외 주는 「서부 해안(캘리포니아 제외)」 값을 씁니다. 테두리 친 주는 Cook Political Report가 2026년 상원 또는 주지사 선거를 Toss-up·Lean으로 평가한 곳입니다(<span id="map-rdate"></span>). 「1년 변화」는 최신 주 값에서 52주 전 값을 뺀 것입니다. 타일에 마우스를 올리면 연료 4종과 1주·1년 변화, 값의 출처가 나옵니다.</p>
 
   <h2>주별 표</h2>
   <div class="controls"><label class="chk"><input type="checkbox" id="table-comp-only"> 경합주만</label>
-    <span class="small muted">열 제목을 누르면 정렬합니다. 변화 = 현재 − 비교 시점(달러/갤런).</span></div>
+    <span class="small muted">열 제목을 누르면 정렬합니다. 변화 = 최신 주 − 비교 주(달러/갤런). <i class="imp">기울임</i> = 권역 값 대입.</span></div>
   <div class="tablewrap"><table class="data" id="tbl"></table></div>
   <p class="note" id="tbl-note"></p>
+
+  <h2>권역과 도시 (EIA 주간)</h2>
+  <div class="tablewrap"><table class="data" id="tbl2"></table></div>
+  <p class="note">PADD(석유 행정 권역)는 EIA가 쓰는 지역 구분입니다. 도시 값은 해당 도시권 조사값이며, 디젤은 EIA가 도시 단위로 내지 않습니다.</p>
 </main>
 
 <footer><div class="wrap" id="foot"></div></footer>

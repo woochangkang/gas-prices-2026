@@ -1,4 +1,4 @@
-// 추세: EIA 전국 장기 · 지역 비교 · AAA 주별 일일 (data/eia_weekly.json, data/site.json)
+// 추세: EIA 전국 장기 · 지역 비교 · AAA 주별 일일 과거 자료 (data/eia_weekly.json, data/site.json)
 (async () => {
   const { css, usd, kdate, ts, electionLines, FUEL_LABEL } = GP;
   Chart.register(electionLines);
@@ -7,9 +7,9 @@
     fetch("data/eia_weekly.json", { cache: "no-cache" }).then((r) => r.json()),
     fetch("data/site.json", { cache: "no-cache" }).then((r) => r.json()),
   ]);
-  const G = eia.products.gasoline, Dz = eia.products.diesel;
+  const G = eia.products.regular, Dz = eia.products.diesel, A = site.aaa;
   document.getElementById("dateline").innerHTML =
-    `EIA 최신 주 <b>${kdate(G.weeks[G.weeks.length - 1])}</b> · AAA 최신일 <b>${kdate(site.aaa_date)}</b>`;
+    `EIA 최신 주 <b>${kdate(G.weeks[G.weeks.length - 1])}</b>(월) · AAA 일일 기록은 <b>${kdate(A.last_date)}</b>에서 중단`;
 
   Chart.defaults.font.family = '"IBM Plex Sans KR", sans-serif';
   Chart.defaults.color = css("--ink-2");
@@ -64,8 +64,9 @@
   document.getElementById("elec1").addEventListener("change", (e) => { c1.options.plugins.electionLines.show = e.target.checked; c1.update(); });
 
   // 2) 지역 비교 — 색은 지역에 붙고(선택 순서 슬롯), 다른 지역을 끄더라도 다시 칠하지 않는다
-  let prod = "gasoline", years2 = 5;
-  const DEFAULTS = { gasoline: ["NUS", "SOH", "STX", "R1Z"], diesel: ["NUS", "R20", "R1Z", "SCA"] };
+  let prod = "regular", years2 = 5;
+  const DEFAULTS = { regular: ["NUS", "SOH", "STX", "R1Z"], mid_grade: ["NUS", "SOH", "STX", "R1Z"], premium: ["NUS", "SOH", "STX", "R1Z"],
+    diesel: ["NUS", "R20", "R1Z", "SCA"] };
   let picked = new Map();
   const c2 = new Chart(document.getElementById("c2"), { type: "line", data: { datasets: [] }, options: baseOpts(false) });
   function areaBoxes() {
@@ -87,9 +88,9 @@
     const p = eia.products[prod];
     c2.data.datasets = [...picked].map(([a, slot]) => line(eia.areas[a] || a, pts(p.weeks, p.series[a]), SLOT[slot]));
     setRange(c2, years2);
-    document.getElementById("note2").textContent = prod === "gasoline"
-      ? "EIA 휘발유 주간 시계열은 전국·PADD 권역·주 9곳(CA·CO·FL·MA·MN·NY·OH·TX·WA)·도시 10곳만 있습니다. 경합주 대부분(GA·MI·NC·ME 등)은 소속 PADD 권역으로만 볼 수 있습니다. 최대 4곳."
-      : "EIA 디젤 주간 시계열은 전국·PADD 권역·캘리포니아뿐입니다. 다른 주의 디젤은 아래 AAA 일일 값으로 보세요. 최대 4곳.";
+    document.getElementById("note2").textContent = prod !== "diesel"
+      ? `EIA ${FUEL_LABEL[prod]} 주간 시계열은 전국·PADD 권역 9곳·주 9곳(CA·CO·FL·MA·MN·NY·OH·TX·WA)·도시 10곳만 있습니다(일반은 1990년, 중급·고급은 1994년 11월부터, 서부 해안(캘리포니아 제외)은 1998년 5월부터). 경합주 대부분(GA·MI·NC·ME 등)은 소속 PADD 권역으로만 볼 수 있습니다. 최대 4곳.`
+      : "EIA 디젤 주간 시계열은 전국·PADD 권역·캘리포니아뿐입니다(EIA가 다른 주와 도시의 디젤 주간값을 내지 않음). 최대 4곳.";
   }
   segment("prod2", "p", (p) => { prod = p; areaBoxes(); });
   segment("range2", "y", (y) => { years2 = +y; setRange(c2, years2); });
@@ -98,7 +99,7 @@
   // 3) AAA 주별 일일
   const sel = document.getElementById("st3");
   const states = site.states.slice().sort((a, b) => a.name.localeCompare(b.name, "ko"));
-  sel.innerHTML = states.map((s) => `<option value="${s.code}">${s.name}${s.competitive ? " · 경합" : ""}</option>`).join("");
+  sel.innerHTML = states.filter((s) => A.history[s.code]).map((s) => `<option value="${s.code}">${s.name}${s.competitive ? " · 경합" : ""}</option>`).join("");
   sel.value = "GA";
   const OFFSET = { year_ago: 365, month_ago: 30, week_ago: 7, yesterday: 1 };
   const PLAB = { year_ago: "1년 전", month_ago: "1달 전", week_ago: "1주 전", yesterday: "어제" };
@@ -108,11 +109,11 @@
   c3.options.plugins.tooltip.callbacks.label = (it) => ` ${it.dataset.label}${it.raw.p ? " (" + PLAB[it.raw.p] + ")" : ""}: ${usd(it.parsed.y, 3)}`;
   function draw3() {
     const s = site.states.find((x) => x.code === sel.value);
-    const h = site.history[s.code];
+    const h = A.history[s.code], refs = A.refs[s.code] || {};
     const ds = [];
     ["regular", "diesel"].forEach((f, i) => {
-      const refPts = Object.entries(s.refs).filter(([p]) => OFFSET[p]).map(([p, v]) =>
-        ({ x: ts(site.aaa_date) - OFFSET[p] * 864e5, y: v[f], p }));
+      const refPts = Object.entries(refs).filter(([p]) => OFFSET[p]).map(([p, v]) =>
+        ({ x: ts(A.last_date) - OFFSET[p] * 864e5, y: v[f], p }));
       const daily = h.dates.map((d, j) => ({ x: ts(d), y: h[f][j] }));
       ds.push({ ...line(FUEL_LABEL[f], [...refPts, ...daily].sort((a, b) => a.x - b.x), SLOT[i]), borderWidth: 2, spanGaps: true,
         segment: { borderDash: (ctx) => (ctx.p0.raw.p || ctx.p1.raw.p ? [4, 4] : undefined) } });
@@ -120,7 +121,7 @@
     c3.data.datasets = ds;
     c3.update();
     document.getElementById("note3").textContent =
-      `${s.name}: AAA 일일 기록은 ${kdate(site.aaa_first_date)}부터 쌓입니다(${h.dates.length}일). 그 이전은 AAA가 알려 준 비교값 점뿐이며 점 사이 점선은 보간이 아니라 연결선입니다. ` +
+      `${s.name}: AAA 일일 기록은 ${kdate(A.first_date)}부터 ${kdate(A.last_date)}까지입니다(${h.dates.length}일, 이후 중단). 그 이전은 AAA가 알려 준 비교값 점뿐이며 점 사이 점선은 보간이 아니라 연결선입니다. ` +
       "「1달 전」의 정확한 날짜는 AAA가 밝히지 않아 30일 전에 찍었습니다.";
   }
   sel.addEventListener("change", draw3);
