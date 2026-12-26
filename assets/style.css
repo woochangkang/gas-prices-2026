@@ -51,7 +51,7 @@ h2 { font-size: 1.25rem; margin: 2.2rem 0 .4rem; padding-top: 1rem; border-top: 
 nav { display: flex; gap: 1rem; flex-wrap: wrap; }
 nav a { color: var(--ink-2); text-decoration: none; font-size: .92rem; padding-top: .7rem; }
 nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--brand); }
-.dateline { font-size: .85rem; color: var(--ink-2); margin: 0 0 1rem; }
+.dateline { font-size: .92rem; color: var(--ink-2); margin: 0 0 1rem; }
 
 /* KPI */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 1rem 0 .5rem; }
@@ -77,7 +77,7 @@ select { font: inherit; font-size: .88rem; padding: .25rem .4rem; background: va
   font-size: clamp(.5rem, 1.5vw, .78rem); line-height: 1.15; cursor: default; position: relative; border: 2px solid transparent;
 }
 .tile .st { font-weight: 600; }
-.tile .pr { font-family: "JetBrains Mono", monospace; font-size: .92em; }
+.tile .pr { font-family: "JetBrains Mono", monospace; font-size: max(12px, .92em); }
 .tile.comp { outline: 3px solid var(--ring); outline-offset: 1px; z-index: 1; }
 .tile.dim { opacity: .25; }
 .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; align-items: center; font-size: .8rem; color: var(--ink-2); margin: .6rem 0; }
@@ -102,7 +102,7 @@ table.data td.n { font-family: "JetBrains Mono", monospace; }
 table.data th[aria-sort="ascending"]::after { content: " ▲"; }
 table.data th[aria-sort="descending"]::after { content: " ▼"; }
 table.data tr.comp td:first-child { box-shadow: inset 3px 0 0 var(--ring); }
-.badge { display: inline-block; font-size: .72rem; padding: 0 .35rem; border-radius: 3px; border: 1px solid var(--line); color: var(--ink-2); margin-right: .2rem; }
+.badge { display: inline-block; font-size: 12px; padding: 0 .35rem; border-radius: 3px; border: 1px solid var(--line); color: var(--ink-2); margin-right: .2rem; }
 .badge.d { color: var(--dem); border-color: currentColor; }
 .badge.r { color: var(--rep); border-color: currentColor; }
 .badge.t { color: var(--ink); border-color: var(--ink); font-weight: 600; }
@@ -112,7 +112,7 @@ table.data tr.comp td:first-child { box-shadow: inset 3px 0 0 var(--ring); }
 .chartbox .cv { position: relative; height: 360px; }
 .note { font-size: .8rem; color: var(--ink-2); margin: .4rem 0 0; }
 .callout { border-left: 3px solid var(--brand); background: var(--surface); padding: .6rem .9rem; margin: 1rem 0; font-size: .9rem; }
-footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; font-size: .8rem; color: var(--ink-2); }
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; font-size: 13px; color: var(--ink-2); }
 
 @media (max-width: 600px) {
   h1 { font-size: 1.35rem; }
@@ -144,3 +144,9 @@ footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem;
 }
 :root[data-theme="dark"] .tile.padd, :root[data-theme="dark"] .legend .impkey {
   background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.4) 0 3px, transparent 3px 7px); }
+
+/* 허브로 돌아가는 줄. 정본은 projects/US_Congress/site_common/u-common.css 1번 */
+.u-hub { font-size: 13px; line-height: 1.4; padding: 5px 16px; background: var(--grid); color: var(--ink-2); }
+.u-hub a { color: inherit; text-decoration: none; }
+.u-hub a:hover { text-decoration: underline; }
+.u-hub > * { display: block; max-width: 1088px; margin: 0 auto; }

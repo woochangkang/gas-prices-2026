@@ -9,7 +9,7 @@
   ]);
   const G = eia.products.regular, Dz = eia.products.diesel, A = site.aaa;
   document.getElementById("dateline").innerHTML =
-    `EIA 최신 주 <b>${kdate(G.weeks[G.weeks.length - 1])}</b>(월), AAA 일일 최신 <b>${kdate(A.last_date)}</b>` +
+    `EIA 주간 <b>${kdate(G.weeks[G.weeks.length - 1])} 기준</b>(월요일 조사), AAA 일일 <b>${kdate(A.last_date)} 기준</b>` +
     (A.national[A.last_date] ? `(전국 일반 휘발유 ${usd(A.national[A.last_date], 3)})` : "");
   const missingText = A.missing.map(([a, b]) => (a === b ? kdate(a) : `${kdate(a)}부터 ${kdate(b)}까지`)).join(", ");
   document.getElementById("gap3").textContent =

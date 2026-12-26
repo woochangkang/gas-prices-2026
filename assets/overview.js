@@ -38,7 +38,7 @@
   const electionText = (d) => (d > 0 ? `2026년 중간선거(11월 3일)까지 <b>${d}일</b>`
     : d === 0 ? "2026년 중간선거(11월 3일) <b>당일</b>" : `2026년 중간선거(11월 3일) 후 <b>${-d}일</b>`);
   document.getElementById("dateline").innerHTML =
-    `EIA 주간 소매가 <b>${kdate(site.eia_week)}</b>(월) 조사 · ` +
+    `<b>${kdate(site.eia_week)} 기준</b> EIA 주간 소매가(월요일 조사) · ` +
     `${electionText(daysTo(ELECTION))}<br>` +
     `경합 표시 기준: Cook Political Report ${ratingDates()}`;
   const kpi = (lab, val, sub) => `<div class="kpi"><div class="lab">${lab}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
@@ -188,5 +188,5 @@
       `<td class="n">${usd(rv(r, "diesel"), 3)}</td><td class="n">${delta(rv(r, "diesel", "w"))}</td><td class="n">${delta(rv(r, "diesel", "y"))}</td>` +
       `<td class="n">${usd(rv(r, "mid_grade"), 3)}</td><td class="n">${usd(rv(r, "premium"), 3)}</td></tr>`).join("")}</tbody>`;
   document.getElementById("foot").innerHTML =
-    `자료: <a href="https://www.eia.gov/petroleum/gasdiesel/">EIA Gasoline and Diesel Fuel Update</a>(주간), <a href="https://gasprices.aaa.com/state-gas-price-averages/">AAA Gas Prices</a>(일일, 추세 페이지) · 등급은 <a href="https://www.270towin.com/2026-senate-election/cook-political-report-2026-senate">270toWin 게재 Cook Political Report</a>(상원)·<a href="https://www.270towin.com/2026-governor-election/cook-political-report-2026-governor">(주지사)</a>. 빌드 ${site.built_at}.`;
+    `자료: <a href="https://www.eia.gov/petroleum/gasdiesel/">EIA Gasoline and Diesel Fuel Update</a>(주간), <a href="https://gasprices.aaa.com/state-gas-price-averages/">AAA Gas Prices</a>(일일, 추세 페이지) · 등급은 <a href="https://www.270towin.com/2026-senate-election/cook-political-report-2026-senate">270toWin 게재 Cook Political Report</a>(상원)·<a href="https://www.270towin.com/2026-governor-election/cook-political-report-2026-governor">(주지사)</a>. 빌드 ${site.built_at}. <a href="https://us-elections-2026.github.io/hub.html">미국 연구 허브</a>`;
 })();
