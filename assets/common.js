@@ -43,13 +43,13 @@ window.GP = (() => {
       ctx.save();
       ctx.strokeStyle = css("--ink-3"); ctx.fillStyle = css("--ink-2");
       ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
-      ctx.font = '10px "IBM Plex Sans KR", sans-serif'; ctx.textAlign = "center";
+      ctx.font = '12px system-ui, "Apple SD Gothic Neo", sans-serif'; ctx.textAlign = "center";
       const ticks = PAST_ELECTIONS.filter(([d]) => ts(d) >= x.min && ts(d) <= x.max);
       const dense = ticks.length > 8;
       ticks.forEach(([d, lab], i) => {
         const px = x.getPixelForValue(ts(d));
-        ctx.beginPath(); ctx.moveTo(px, a.top + 12); ctx.lineTo(px, a.bottom); ctx.stroke();
-        if (!dense || lab.includes("중간")) ctx.fillText(dense ? lab.slice(0, 4) : lab, px, a.top + 8);
+        ctx.beginPath(); ctx.moveTo(px, a.top + 14); ctx.lineTo(px, a.bottom); ctx.stroke();
+        if (!dense || lab.includes("중간")) ctx.fillText(dense ? lab.slice(0, 4) : lab, px, a.top + 9);
       });
       ctx.restore();
     },

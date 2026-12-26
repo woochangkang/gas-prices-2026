@@ -15,7 +15,7 @@
   document.getElementById("gap3").textContent =
     `이 사이트가 하루 한 번 기록한 AAA 주별 평균입니다. 2026년 12월 5일부터 21일까지는 AAA가 자동 접속을 막아 수집하지 못했고 22일에 다시 시작했습니다. 받지 못한 날은 추정해 채우지 않고 선을 끊어 둡니다. 빠진 날은 ${missingText}입니다.`;
 
-  Chart.defaults.font.family = '"IBM Plex Sans KR", sans-serif';
+  Chart.defaults.font.family = 'system-ui, "Apple SD Gothic Neo", sans-serif';
   Chart.defaults.color = css("--ink-2");
   const SLOT = ["--gas", "--diesel", "--c3", "--c4"].map(css);
   const fmtDate = (v) => { const d = new Date(v); return `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.${String(d.getUTCDate()).padStart(2, "0")}`; };
