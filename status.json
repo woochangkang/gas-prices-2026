@@ -1,5 +1,5 @@
 {
- "data_as_of": "2026-12-30",
+ "data_as_of": "2026-12-31",
  "basis": "AAA 일일 기준일",
  "late_after_days": 2,
  "changed": {
@@ -16,5 +16,5 @@
    "text": "전국 일반 휘발유 평균(EIA 주간) 3.39달러에서 3.32달러로"
   }
  ],
- "generated_at": "2026-12-30T13:32Z"
+ "generated_at": "2026-12-31T13:32Z"
 }
